@@ -126,6 +126,9 @@ export const TA: Record<string, Record<string, string>> = {
     "Wasp": "குளவி",
     "Whale": "திமிங்கலம்",
     "Worm": "புழு",
+    "Duck": "வாத்து",
+    "Sheep": "செம்மறி ஆடு",
+    "Zebra": "வரிக்குதிரை",
   },
   "Argentine Cuisine": {
     "Alfajor": "அல்பஃகோர்",
@@ -524,6 +527,8 @@ export const TA: Record<string, Record<string, string>> = {
     "Umbrella": "குடை",
     "Waistcoat": "மேலாடை",
     "Watch": "கைக்கடிகாரம்",
+    "Jacket": "ஜாக்கெட்",
+    "Glasses": "மூக்குக்கண்ணாடி",
   },
   "Colombian Cuisine": {
     "Aguardiente": "அகுவார்டியென்டே",
@@ -1479,6 +1484,9 @@ export const TA: Record<string, Record<string, string>> = {
     "Towel": "துண்டு",
     "Vase": "பூச்சாடி",
     "Wardrobe": "அலமாரி",
+    "Chair": "நாற்காலி",
+    "Table": "மேசை",
+    "Clock": "கடிகாரம்",
   },
   "Honduran Cuisine": {
     "Baleadas": "பலேயாடாஸ்",
@@ -2577,6 +2585,7 @@ export const TA: Record<string, Record<string, string>> = {
     "Turbot": "டர்போட் மீன்",
     "Wasabi": "வாசாபி",
     "Whiting": "வொயிட்டிங் மீன்",
+    "Sardine": "மத்தி மீன்",
   },
   "Senegalese Cuisine": {
     "Bissap": "பிசாப்",
@@ -2889,6 +2898,7 @@ export const TA: Record<string, Record<string, string>> = {
     "Tram": "டிராம்",
     "Tuk-Tuk": "ஆட்டோ ரிக்ஷா",
     "Van": "வேன்",
+    "Train": "ரயில்",
   },
   "Travel Essentials": {
     "Airport": "விமான நிலையம்",

@@ -1642,6 +1642,10 @@ export const TH: Record<string, Record<string, string>> = {
     "Wardrobe": "ตู้เสื้อผ้า",
     "Washing Machine": "เครื่องซักผ้า",
     "Window": "หน้าต่าง",
+    "Lamp": "โคมไฟ",
+    "Sofa": "โซฟา",
+    "Mirror": "กระจก",
+    "Clock": "นาฬิกา",
   },
   "Honduran Cuisine": {
     "Baleadas": "บาเลอาดาส",

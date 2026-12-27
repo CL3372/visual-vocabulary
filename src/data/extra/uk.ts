@@ -126,6 +126,7 @@ export const UK: Record<string, Record<string, string>> = {
     "Wasp": "Оса",
     "Whale": "Кит",
     "Worm": "Черв'як",
+    "Sheep": "Вівця",
   },
   "Argentine Cuisine": {
     "Alfajor": "Альфахор",
@@ -1479,6 +1480,8 @@ export const UK: Record<string, Record<string, string>> = {
     "Towel": "Рушник",
     "Vase": "Ваза",
     "Wardrobe": "Шафа",
+    "Chair": "Стілець",
+    "Table": "Стіл",
   },
   "Honduran Cuisine": {
     "Baleadas": "Балеадас",
@@ -2109,6 +2112,7 @@ export const UK: Record<string, Record<string, string>> = {
     "Vine Shoot": "Пагін лози",
     "Violet": "Фіалка",
     "Zinc": "Цинк",
+    "Sun": "Сонце",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Даль бхат",

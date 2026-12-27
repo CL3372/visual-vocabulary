@@ -1642,6 +1642,10 @@ export const VI: Record<string, Record<string, string>> = {
     "Wardrobe": "Tủ quần áo",
     "Washing Machine": "Máy giặt",
     "Window": "Cửa sổ",
+    "Lamp": "Đèn",
+    "Sofa": "Ghế sofa",
+    "Mirror": "Gương",
+    "Clock": "Đồng hồ",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",

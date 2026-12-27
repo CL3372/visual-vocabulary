@@ -126,6 +126,7 @@ export const FIL: Record<string, Record<string, string>> = {
     "Wasp": "Putakti",
     "Whale": "Balyena",
     "Worm": "Uod",
+    "Elephant": "Elepante",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -524,6 +525,9 @@ export const FIL: Record<string, Record<string, string>> = {
     "Umbrella": "Payong",
     "Waistcoat": "Chaleco",
     "Watch": "Relo",
+    "Shirt": "Kamisa",
+    "Dress": "Bestida",
+    "Jacket": "Dyaket",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -565,6 +569,7 @@ export const FIL: Record<string, Record<string, string>> = {
     "Transparent": "Transparent",
     "Turquoise": "Turquoise",
     "Violet": "Violet",
+    "Green": "Berde",
   },
   "Concepts": {
     "Basted": "Binuhusan ng taba",
@@ -1479,6 +1484,9 @@ export const FIL: Record<string, Record<string, string>> = {
     "Towel": "Tuwalya",
     "Vase": "Plorera",
     "Wardrobe": "Aparador",
+    "Chair": "Upuan",
+    "Table": "Mesa",
+    "Sofa": "Sopa",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2738,6 +2746,7 @@ export const FIL: Record<string, Record<string, string>> = {
     "Water Polo": "Water polo",
     "Wrestling": "Wrestling",
     "e-Sports": "E-sports",
+    "Ball": "Bola",
   },
   "Sri Lankan Cuisine": {
     "Ceylon Tea": "Tsaa ng Ceylon",
@@ -2889,6 +2898,8 @@ export const FIL: Record<string, Record<string, string>> = {
     "Tram": "Tram",
     "Tuk-Tuk": "Tuk-tuk",
     "Van": "Van",
+    "Train": "Tren",
+    "Car": "Kotse",
   },
   "Travel Essentials": {
     "Airport": "Paliparan",

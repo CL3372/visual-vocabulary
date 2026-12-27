@@ -126,6 +126,9 @@ export const SK: Record<string, Record<string, string>> = {
     "Wasp": "Osa",
     "Whale": "Veľryba",
     "Worm": "Červ",
+    "Fish": "Ryba",
+    "Sheep": "Ovca",
+    "Rabbit": "Králik",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -306,6 +309,7 @@ export const SK: Record<string, Record<string, string>> = {
     "Nose": "Nos",
     "Thumb": "Palec",
     "Tongue": "Jazyk",
+    "Shoulder": "Plece",
   },
   "Bolivian Cuisine": {
     "Fricasé": "Fricasé",
@@ -1479,6 +1483,8 @@ export const SK: Record<string, Record<string, string>> = {
     "Towel": "Uterák",
     "Vase": "Váza",
     "Wardrobe": "Skriňa",
+    "Chair": "Stolička",
+    "Table": "Stôl",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",

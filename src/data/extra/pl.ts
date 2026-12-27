@@ -126,6 +126,8 @@ export const PL: Record<string, Record<string, string>> = {
     "Wasp": "Osa",
     "Whale": "Wieloryb",
     "Worm": "Robak",
+    "Fish": "Ryba",
+    "Sheep": "Owca",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -249,6 +251,7 @@ export const PL: Record<string, Record<string, string>> = {
     "Nose": "Nos",
     "Thumb": "Kciuk",
     "Tongue": "Język",
+    "Shoulder": "Bark",
   },
   "Bolivian Cuisine": {
     "Fricasé": "Fricassé",
@@ -452,6 +455,7 @@ export const PL: Record<string, Record<string, string>> = {
     "Umbrella": "Parasol",
     "Waistcoat": "Kamizelka",
     "Watch": "Zegarek",
+    "Hat": "Kapelusz",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -1367,6 +1371,8 @@ export const PL: Record<string, Record<string, string>> = {
     "Towel": "Ręcznik",
     "Vase": "Wazon",
     "Wardrobe": "Szafa",
+    "Chair": "Krzesło",
+    "Table": "Stół",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",

@@ -14,6 +14,8 @@ export const KO: Record<string, Record<string, string>> = {
     "Toad": "두꺼비",
     "Turtle": "거북이",
     "Turtle Dove": "멧비둘기",
+    "Fish": "물고기",
+    "Worm": "지렁이",
   },
   "Australian Cuisine": {
     "ANZAC Biscuits": "안작 비스킷",

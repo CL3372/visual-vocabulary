@@ -182,7 +182,7 @@ export const RU: Record<string, Record<string, string>> = {
     "Finger": "Палец",
     "Foot": "Стопа",
     "Hair": "Волосы",
-    "Hand": "Рука (кисть)",
+    "Hand": "Кисть",
     "Heart": "Сердце",
     "Knee": "Колено",
     "Leg": "Нога",
@@ -1261,6 +1261,8 @@ export const RU: Record<string, Record<string, string>> = {
     "Towel": "Полотенце",
     "Vase": "Ваза",
     "Wardrobe": "Шкаф",
+    "Chair": "Стул",
+    "Table": "Стол",
   },
   "Honduran Cuisine": {
     "Baleadas": "Балеадас",
@@ -1884,6 +1886,7 @@ export const RU: Record<string, Record<string, string>> = {
     "Vine Shoot": "Виноградная лоза",
     "Violet": "Фиалка",
     "Zinc": "Цинк",
+    "Sun": "Солнце",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Дал бхат",

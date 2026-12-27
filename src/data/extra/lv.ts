@@ -126,6 +126,7 @@ export const LV: Record<string, Record<string, string>> = {
     "Wasp": "Lapsene",
     "Whale": "Valis",
     "Worm": "Tārps",
+    "Sheep": "Aita",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -524,6 +525,7 @@ export const LV: Record<string, Record<string, string>> = {
     "Umbrella": "Lietussargs",
     "Waistcoat": "Veste",
     "Watch": "Rokas pulkstenis",
+    "Shirt": "Krekls",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -1479,6 +1481,8 @@ export const LV: Record<string, Record<string, string>> = {
     "Towel": "Dvielis",
     "Vase": "Vāze",
     "Wardrobe": "Drēbju skapis",
+    "Chair": "Krēsls",
+    "Table": "Galds",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2113,7 @@ export const LV: Record<string, Record<string, string>> = {
     "Vine Shoot": "Vīnogulāja dzinums",
     "Violet": "Vijolīte",
     "Zinc": "Cinks",
+    "Desert": "Tuksnesis",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2738,6 +2743,7 @@ export const LV: Record<string, Record<string, string>> = {
     "Water Polo": "Ūdenspolo",
     "Wrestling": "Cīņa",
     "e-Sports": "E-sports",
+    "Ball": "Bumba",
   },
   "Sri Lankan Cuisine": {
     "Ceylon Tea": "Ceilonas tēja",

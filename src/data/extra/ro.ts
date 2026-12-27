@@ -126,6 +126,7 @@ export const RO: Record<string, Record<string, string>> = {
     "Wasp": "Viespe",
     "Whale": "Balenă",
     "Worm": "Vierme",
+    "Sheep": "Oaie",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -452,6 +453,7 @@ export const RO: Record<string, Record<string, string>> = {
     "Umbrella": "Umbrelă",
     "Waistcoat": "Vestă",
     "Watch": "Ceas",
+    "Shoes": "Pantofi",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -1367,6 +1369,8 @@ export const RO: Record<string, Record<string, string>> = {
     "Towel": "Prosop",
     "Vase": "Vază",
     "Wardrobe": "Șifonier",
+    "Chair": "Scaun",
+    "Table": "Masă",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -1990,6 +1994,8 @@ export const RO: Record<string, Record<string, string>> = {
     "Vine Shoot": "Lăstar de viță",
     "Violet": "Violetă",
     "Zinc": "Zinc",
+    "Moon": "Lună",
+    "Ocean": "Ocean",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",

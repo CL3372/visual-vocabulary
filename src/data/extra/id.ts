@@ -565,6 +565,7 @@ export const ID: Record<string, Record<string, string>> = {
     "Transparent": "Transparan",
     "Turquoise": "Pirus",
     "Violet": "Ungu",
+    "Orange": "Oranye",
   },
   "Concepts": {
     "Basted": "Diolesi",
@@ -1479,6 +1480,7 @@ export const ID: Record<string, Record<string, string>> = {
     "Towel": "Handuk",
     "Vase": "Vas",
     "Wardrobe": "Lemari pakaian",
+    "Table": "Meja",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2111,8 @@ export const ID: Record<string, Record<string, string>> = {
     "Vine Shoot": "Tunas anggur",
     "Violet": "Violet",
     "Zinc": "Seng",
+    "Sun": "Matahari",
+    "Ocean": "Samudra",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2889,6 +2893,7 @@ export const ID: Record<string, Record<string, string>> = {
     "Tram": "Trem",
     "Tuk-Tuk": "Tuk-tuk",
     "Van": "Van",
+    "Train": "Kereta api",
   },
   "Travel Essentials": {
     "Airport": "Bandara",

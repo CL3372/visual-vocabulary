@@ -1479,6 +1479,8 @@ export const DA: Record<string, Record<string, string>> = {
     "Towel": "Håndklæde",
     "Vase": "Vase",
     "Wardrobe": "Garderobeskab",
+    "Chair": "Stol",
+    "Table": "Bord",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2111,9 @@ export const DA: Record<string, Record<string, string>> = {
     "Vine Shoot": "Vinranke",
     "Violet": "Viol",
     "Zinc": "Zink",
+    "Sun": "Sol",
+    "Moon": "Måne",
+    "Ocean": "Hav",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2577,6 +2582,7 @@ export const DA: Record<string, Record<string, string>> = {
     "Turbot": "Pighvar",
     "Wasabi": "Wasabi",
     "Whiting": "Hvilling",
+    "Sardine": "Sardin",
   },
   "Senegalese Cuisine": {
     "Bissap": "Bissap",

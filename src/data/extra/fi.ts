@@ -126,6 +126,9 @@ export const FI: Record<string, Record<string, string>> = {
     "Wasp": "Ampiainen",
     "Whale": "Valas",
     "Worm": "Mato",
+    "Sheep": "Lammas",
+    "Rabbit": "Kani",
+    "Zebra": "Seepra",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -1479,6 +1482,8 @@ export const FI: Record<string, Record<string, string>> = {
     "Towel": "Pyyhe",
     "Vase": "Maljakko",
     "Wardrobe": "Vaatekaappi",
+    "Chair": "Tuoli",
+    "Table": "Pöytä",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2114,7 @@ export const FI: Record<string, Record<string, string>> = {
     "Vine Shoot": "Viiniköynnöksen verso",
     "Violet": "Orvokki",
     "Zinc": "Sinkki",
+    "Sun": "Aurinko",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",

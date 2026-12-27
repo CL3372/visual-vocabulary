@@ -126,6 +126,9 @@ export const BN: Record<string, Record<string, string>> = {
     "Wasp": "বোলতা",
     "Whale": "তিমি",
     "Worm": "কেঁচো",
+    "Butterfly": "প্রজাপতি",
+    "Rabbit": "খরগোশ",
+    "Duck": "হাঁস",
   },
   "Argentine Cuisine": {
     "Alfajor": "আলফাজোর",
@@ -524,6 +527,7 @@ export const BN: Record<string, Record<string, string>> = {
     "Umbrella": "ছাতা",
     "Waistcoat": "ওয়েস্টকোট",
     "Watch": "ঘড়ি",
+    "Dress": "পোশাক",
   },
   "Colombian Cuisine": {
     "Aguardiente": "আগুয়ার্দিয়েন্তে",
@@ -1479,6 +1483,9 @@ export const BN: Record<string, Record<string, string>> = {
     "Towel": "তোয়ালে",
     "Vase": "ফুলদানি",
     "Wardrobe": "আলমারি",
+    "Chair": "চেয়ার",
+    "Window": "জানালা",
+    "Mirror": "আয়না",
   },
   "Honduran Cuisine": {
     "Baleadas": "বালেয়াদাস",

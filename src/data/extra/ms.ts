@@ -126,6 +126,8 @@ export const MS: Record<string, Record<string, string>> = {
     "Wasp": "Tebuan",
     "Whale": "Ikan paus",
     "Worm": "Cacing",
+    "Butterfly": "Rama-rama",
+    "Sheep": "Biri-biri",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -306,6 +308,7 @@ export const MS: Record<string, Record<string, string>> = {
     "Nose": "Hidung",
     "Thumb": "Ibu jari",
     "Tongue": "Lidah",
+    "Shoulder": "Bahu",
   },
   "Bolivian Cuisine": {
     "Fricasé": "Fricasé",
@@ -1479,6 +1482,11 @@ export const MS: Record<string, Record<string, string>> = {
     "Towel": "Tuala",
     "Vase": "Pasu",
     "Wardrobe": "Almari pakaian",
+    "Chair": "Kerusi",
+    "Table": "Meja",
+    "Window": "Tingkap",
+    "Bed": "Katil",
+    "Sofa": "Sofa",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2117,7 @@ export const MS: Record<string, Record<string, string>> = {
     "Vine Shoot": "Pucuk anggur",
     "Violet": "Violet",
     "Zinc": "Zink",
+    "Sun": "Matahari",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2577,6 +2586,7 @@ export const MS: Record<string, Record<string, string>> = {
     "Turbot": "Turbot",
     "Wasabi": "Wasabi",
     "Whiting": "Whiting",
+    "Sardine": "Sardin",
   },
   "Senegalese Cuisine": {
     "Bissap": "Bissap",
@@ -2889,6 +2899,7 @@ export const MS: Record<string, Record<string, string>> = {
     "Tram": "Trem",
     "Tuk-Tuk": "Tuk-tuk",
     "Van": "Van",
+    "Train": "Kereta api",
   },
   "Travel Essentials": {
     "Airport": "Lapangan terbang",

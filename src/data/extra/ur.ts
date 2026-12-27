@@ -524,6 +524,8 @@ export const UR: Record<string, Record<string, string>> = {
     "Umbrella": "چھتری",
     "Waistcoat": "واسکٹ",
     "Watch": "کلائی کی گھڑی",
+    "Shirt": "قمیض",
+    "Glasses": "عینک",
   },
   "Colombian Cuisine": {
     "Aguardiente": "آگواردینتے",
@@ -1479,6 +1481,9 @@ export const UR: Record<string, Record<string, string>> = {
     "Towel": "تولیہ",
     "Vase": "گلدان",
     "Wardrobe": "الماری",
+    "Chair": "کرسی",
+    "Table": "میز",
+    "Window": "کھڑکی",
   },
   "Honduran Cuisine": {
     "Baleadas": "بلیادس",
@@ -2109,6 +2114,7 @@ export const UR: Record<string, Record<string, string>> = {
     "Vine Shoot": "انگور کی کونپل",
     "Violet": "بنفشہ",
     "Zinc": "جست",
+    "Sun": "سورج",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "دال بھات",

@@ -306,6 +306,7 @@ export const SV: Record<string, Record<string, string>> = {
     "Nose": "Näsa",
     "Thumb": "Tumme",
     "Tongue": "Tunga",
+    "Shoulder": "Axel",
   },
   "Bolivian Cuisine": {
     "Fricasé": "Fricasé",
@@ -1479,6 +1480,8 @@ export const SV: Record<string, Record<string, string>> = {
     "Towel": "Handduk",
     "Vase": "Vas",
     "Wardrobe": "Garderob",
+    "Chair": "Stol",
+    "Table": "Bord",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2112,9 @@ export const SV: Record<string, Record<string, string>> = {
     "Vine Shoot": "Vinskott",
     "Violet": "Viol",
     "Zinc": "Zink",
+    "Sun": "Sol",
+    "Moon": "Måne",
+    "Ocean": "Hav",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2577,6 +2583,7 @@ export const SV: Record<string, Record<string, string>> = {
     "Turbot": "Piggvar",
     "Wasabi": "Wasabi",
     "Whiting": "Vitling",
+    "Sardine": "Sardin",
   },
   "Senegalese Cuisine": {
     "Bissap": "Bissap",

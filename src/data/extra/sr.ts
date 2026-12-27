@@ -126,6 +126,8 @@ export const SR: Record<string, Record<string, string>> = {
     "Wasp": "Оса",
     "Whale": "Кит",
     "Worm": "Црв",
+    "Elephant": "Слон",
+    "Sheep": "Овца",
   },
   "Argentine Cuisine": {
     "Alfajor": "Алфахор",
@@ -524,6 +526,8 @@ export const SR: Record<string, Record<string, string>> = {
     "Umbrella": "Кишобран",
     "Waistcoat": "Прслук",
     "Watch": "Ручни сат",
+    "Hat": "Шешир",
+    "Dress": "Хаљина",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Агуардијенте",
@@ -565,6 +569,7 @@ export const SR: Record<string, Record<string, string>> = {
     "Transparent": "Провидна",
     "Turquoise": "Тиркизна",
     "Violet": "Љубичаста",
+    "Purple": "Љубичаста",
   },
   "Concepts": {
     "Basted": "Премазан",
@@ -1479,6 +1484,9 @@ export const SR: Record<string, Record<string, string>> = {
     "Towel": "Пешкир",
     "Vase": "Ваза",
     "Wardrobe": "Орман",
+    "Chair": "Столица",
+    "Table": "Сто",
+    "Clock": "Сат",
   },
   "Honduran Cuisine": {
     "Baleadas": "Балеадас",
@@ -2109,6 +2117,7 @@ export const SR: Record<string, Record<string, string>> = {
     "Vine Shoot": "Лоза",
     "Violet": "Љубичица",
     "Zinc": "Цинк",
+    "Juniper": "Клека",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Дал бхат",

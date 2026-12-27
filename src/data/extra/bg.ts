@@ -126,6 +126,7 @@ export const BG: Record<string, Record<string, string>> = {
     "Wasp": "Оса",
     "Whale": "Кит",
     "Worm": "Червей",
+    "Sheep": "Овца",
   },
   "Argentine Cuisine": {
     "Alfajor": "Алфахор",
@@ -1479,6 +1480,8 @@ export const BG: Record<string, Record<string, string>> = {
     "Towel": "Кърпа",
     "Vase": "Ваза",
     "Wardrobe": "Гардероб",
+    "Chair": "Стол",
+    "Table": "Маса",
   },
   "Honduran Cuisine": {
     "Baleadas": "Балеадас",

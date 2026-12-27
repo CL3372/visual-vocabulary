@@ -125,7 +125,7 @@ export const NB: Record<string, Record<string, string>> = {
     "Turtle Dove": "Turteldue",
     "Wasp": "Veps",
     "Whale": "Hval",
-    "Worm": "Orm",
+    "Worm": "Mark",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -1479,6 +1479,8 @@ export const NB: Record<string, Record<string, string>> = {
     "Towel": "Håndkle",
     "Vase": "Vase",
     "Wardrobe": "Garderobeskap",
+    "Chair": "Stol",
+    "Table": "Bord",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2111,10 @@ export const NB: Record<string, Record<string, string>> = {
     "Vine Shoot": "Vinranke",
     "Violet": "Fiol",
     "Zinc": "Sink",
+    "Sun": "Sol",
+    "Moon": "Måne",
+    "Ocean": "Hav",
+    "Juniper": "Einer",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",

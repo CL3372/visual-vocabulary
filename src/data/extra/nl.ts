@@ -262,6 +262,7 @@ export const NL: Record<string, Record<string, string>> = {
     "Scarlet": "Scharlakenrood",
     "Sky Blue": "Hemelsblauw",
     "Transparent": "Transparant",
+    "Orange": "Oranje",
   },
   "Concepts": {
     "Basted": "Overgoten",

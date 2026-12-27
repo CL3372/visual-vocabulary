@@ -1,48 +1,75 @@
 /**
- * generate-audio.mjs
+ * Records missing LexPix voices with Google Text-to-Speech and uploads them.
  *
- * Generates WaveNet TTS audio for all words × languages and uploads to GCS.
+ *   node scripts/generate-audio.mjs           show what is missing, record nothing
+ *   node scripts/generate-audio.mjs --go      record words that have no voice in any language
  *
- * Usage:
- *   GOOGLE_TTS_API_KEY=<key> GCS_KEY_FILE=<path-to-json> node scripts/generate-audio.mjs
+ * Options:
+ *   --lang pt,fr      only these languages
+ *   --all             also fill the gaps in languages that are only partly recorded
+ *   --limit 20        stop after this many recordings (good for a first test)
+ *   --max-chars N     refuse to run if more characters than this are needed (default 200000)
  *
- * Or set them in .env and run:
- *   node scripts/generate-audio.mjs
+ * Existing recordings are never replaced. It is safe to stop and run it again.
+ * A copy of each new recording is kept in .audio-cache/.
+ *
+ * Needs, in .env: GOOGLE_TTS_API_KEY and GCS_KEY_FILE (path to the service account file).
  */
 
 import fs from 'fs';
 import path from 'path';
+import { createSign } from 'crypto';
 import { fileURLToPath } from 'url';
-import https from 'https';
+import { createServer } from 'vite';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.join(__dirname, '..');
-
-// ─── Config ──────────────────────────────────────────────────────────────────
-
-// Load .env manually (no dotenv dependency needed)
-const envFile = path.join(ROOT, '.env');
-const env = Object.fromEntries(
-  fs.readFileSync(envFile, 'utf8')
-    .split('\n')
-    .filter(l => l.includes('=') && !l.startsWith('#'))
-    .map(l => l.split('=').map(s => s.trim()))
-    .map(([k, ...v]) => [k, v.join('=')])
-);
-
-const API_KEY = env.GOOGLE_TTS_API_KEY || process.env.GOOGLE_TTS_API_KEY;
-const GCS_KEY_FILE = env.GCS_KEY_FILE || process.env.GCS_KEY_FILE;
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUCKET = 'vv-audio';
-const OUT_DIR = path.join(ROOT, '.audio-cache');
-const PROGRESS_FILE = path.join(ROOT, '.audio-progress.json');
+const CACHE_DIR = path.join(ROOT, '.audio-cache');
+const STORAGE = process.env.GCS_URL ?? 'https://storage.googleapis.com';
+const TTS = process.env.TTS_URL ?? 'https://texttospeech.googleapis.com';
+const CONCURRENCY = 5;
 
-if (!API_KEY) { console.error('Missing GOOGLE_TTS_API_KEY'); process.exit(1); }
-if (!GCS_KEY_FILE || !fs.existsSync(GCS_KEY_FILE)) {
-  console.error('Missing or invalid GCS_KEY_FILE path');
+// ─── Options ─────────────────────────────────────────────────────────────────
+
+const args = process.argv.slice(2);
+const has = flag => args.includes(flag);
+function valueOf(flag) {
+  const i = args.indexOf(flag);
+  if (i < 0) return undefined;
+  const v = args[i + 1];
+  if (!v || v.startsWith('--')) stop(`${flag} needs a value.`);
+  return v;
+}
+function numberOf(flag, fallback) {
+  const v = valueOf(flag);
+  if (v === undefined) return fallback;
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 1) stop(`${flag} needs a whole number.`);
+  return n;
+}
+function stop(message) {
+  console.error(`\n✗ ${message}\n`);
   process.exit(1);
 }
 
-// ─── Language → WaveNet voice map ────────────────────────────────────────────
+const KNOWN = new Set(['--go', '--all', '--lang', '--limit', '--max-chars']);
+for (const a of args) if (a.startsWith('--') && !KNOWN.has(a)) stop(`Unknown option ${a}.`);
+
+function readEnv() {
+  const file = path.join(ROOT, '.env');
+  if (!fs.existsSync(file)) return {};
+  return Object.fromEntries(
+    fs.readFileSync(file, 'utf8').split('\n')
+      .filter(l => l.includes('=') && !l.trim().startsWith('#'))
+      .map(l => {
+        const i = l.indexOf('=');
+        return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, '$2')];
+      }),
+  );
+}
+const env = { ...readEnv(), ...process.env };
+
+// ─── Voices ──────────────────────────────────────────────────────────────────
 
 const VOICES = {
   // Neural2 — highest quality (upgraded from WaveNet)
@@ -92,235 +119,214 @@ const VOICES = {
   sw:      { languageCode: 'sw-KE',  name: 'sw-KE-Chirp3-HD-Achernar' },
 };
 
-const LANGS = Object.keys(VOICES);
+// ─── What is needed, and what already exists ─────────────────────────────────
 
-// ─── Load all words ───────────────────────────────────────────────────────────
-
-// We build a list of {id, text, lang} tuples to generate
-// by dynamically importing each data file
-
-async function loadAllWords() {
-  const wordsTs = fs.readFileSync(path.join(ROOT, 'src/data/words.ts'), 'utf8');
-  const importLines = wordsTs.match(/from '\.\/(\w+)'/g) || [];
-  const files = importLines.map(l => l.match(/from '\.\/(\w+)'/)[1]);
-
-  const allWords = [];
-
-  for (const file of files) {
-    const tsPath = path.join(ROOT, 'src/data', `${file}.ts`);
-    if (!fs.existsSync(tsPath)) continue;
-    const content = fs.readFileSync(tsPath, 'utf8');
-
-    // Extract word entries using regex
-    const wordRegex = /\{\s*id:\s*'([^']+)'[^}]+word:\s*'((?:[^'\\]|\\.)*)'[^}]+translations:\s*\{([^}]+)\}/gs;
-    let match;
-    while ((match = wordRegex.exec(content)) !== null) {
-      const id = match[1];
-      const englishWord = match[2].replace(/\\'/g, "'");
-      const translationsBlock = match[3];
-
-      const word = { id, en: englishWord, translations: {} };
-
-      // Parse each translation — keys can be quoted ('pt-br') or unquoted (es)
-      for (const lang of LANGS.filter(l => l !== 'en')) {
-        const key = lang === 'pt-br' ? 'pt-br' : lang;
-        const re = new RegExp(`(?:['"]${key}['"]|\\b${key}\\b)\\s*:\\s*'((?:[^'\\\\]|\\\\.)*)'`);
-        const tm = translationsBlock.match(re);
-        if (tm) {
-          word.translations[lang] = tm[1].replace(/\\'/g, "'");
-        }
-      }
-
-      allWords.push(word);
+/** Loads the same words and translations the app shows, so the two cannot drift apart. */
+async function loadWords() {
+  const vite = await createServer({
+    root: ROOT, configFile: false, appType: 'custom', logLevel: 'error',
+    server: { middlewareMode: true }, optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    const { ALL_WORDS } = await vite.ssrLoadModule('/src/data/words.ts');
+    const extra = {};
+    for (const file of fs.readdirSync(path.join(ROOT, 'src/data/extra'))) {
+      if (!file.endsWith('.ts')) continue;
+      const mod = await vite.ssrLoadModule(`/src/data/extra/${file}`);
+      extra[file.slice(0, -3)] = Object.values(mod)[0];
     }
-  }
-
-  return allWords;
-}
-
-// ─── TTS API call ─────────────────────────────────────────────────────────────
-
-function synthesize(text, voiceConfig) {
-  return new Promise((resolve, reject) => {
-    const body = JSON.stringify({
-      input: { text },
-      voice: { languageCode: voiceConfig.languageCode, name: voiceConfig.name },
-      audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 },
-    });
-
-    const options = {
-      hostname: 'texttospeech.googleapis.com',
-      path: `/v1/text:synthesize?key=${API_KEY}`,
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
-    };
-
-    const req = https.request(options, res => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        try {
-          const json = JSON.parse(data);
-          if (json.audioContent) resolve(Buffer.from(json.audioContent, 'base64'));
-          else reject(new Error(`TTS error: ${JSON.stringify(json)}`));
-        } catch (e) { reject(e); }
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-}
-
-// ─── GCS upload ──────────────────────────────────────────────────────────────
-
-let _accessToken = null;
-let _tokenExpiry = 0;
-
-async function getAccessToken() {
-  if (_accessToken && Date.now() < _tokenExpiry) return _accessToken;
-
-  const keyData = JSON.parse(fs.readFileSync(GCS_KEY_FILE, 'utf8'));
-  const { createSign } = await import('crypto');
-
-  const now = Math.floor(Date.now() / 1000);
-  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
-  const claim = Buffer.from(JSON.stringify({
-    iss: keyData.client_email,
-    scope: 'https://www.googleapis.com/auth/devstorage.read_write',
-    aud: 'https://oauth2.googleapis.com/token',
-    exp: now + 3600,
-    iat: now,
-  })).toString('base64url');
-
-  const sign = createSign('RSA-SHA256');
-  sign.update(`${header}.${claim}`);
-  const sig = sign.sign(keyData.private_key, 'base64url');
-  const jwt = `${header}.${claim}.${sig}`;
-
-  const token = await new Promise((resolve, reject) => {
-    const body = `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${jwt}`;
-    const req = https.request({
-      hostname: 'oauth2.googleapis.com', path: '/token', method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(body) },
-    }, res => {
-      let d = '';
-      res.on('data', c => d += c);
-      res.on('end', () => {
-        try { const j = JSON.parse(d); resolve(j.access_token); }
-        catch (e) { reject(e); }
-      });
-    });
-    req.on('error', reject);
-    req.write(body);
-    req.end();
-  });
-
-  _accessToken = token;
-  _tokenExpiry = Date.now() + 3500 * 1000;
-  return token;
-}
-
-function uploadToGCS(audioBuffer, gcsPath) {
-  return new Promise(async (resolve, reject) => {
-    const token = await getAccessToken();
-    const encodedPath = encodeURIComponent(gcsPath);
-    const options = {
-      hostname: 'storage.googleapis.com',
-      path: `/upload/storage/v1/b/${BUCKET}/o?uploadType=media&name=${encodedPath}`,
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'audio/mpeg',
-        'Content-Length': audioBuffer.length,
+    const seen = new Set();
+    for (const w of ALL_WORDS) {
+      if (seen.has(w.id)) stop(`Two words share the id "${w.id}", so one would play the other's voice. Give "${w.word}" its own id.`);
+      seen.add(w.id);
+    }
+    return ALL_WORDS.map(w => ({
+      id: w.id,
+      text(lang) {
+        const t = lang === 'en' ? w.word : extra[lang]?.[w.category]?.[w.word] || w.translations[lang];
+        return t?.replace(/\s*\([^)]*\)/g, '').trim(); // notes in brackets are not spoken
       },
-    };
-    const req = https.request(options, res => {
-      let d = '';
-      res.on('data', c => d += c);
-      res.on('end', () => {
-        if (res.statusCode === 200) resolve();
-        else reject(new Error(`GCS upload failed ${res.statusCode}: ${d}`));
-      });
-    });
-    req.on('error', reject);
-    req.write(audioBuffer);
-    req.end();
+    }));
+  } finally {
+    await vite.close();
+  }
+}
+
+async function listRecordings() {
+  const names = new Set();
+  let marker = '';
+  for (;;) {
+    const res = await fetch(`${STORAGE}/${BUCKET}?max-keys=1000&marker=${encodeURIComponent(marker)}`);
+    if (!res.ok) stop(`Could not read the list of voices (${res.status}). Check that Google Cloud billing is active.\n${(await res.text()).slice(0, 300)}`);
+    const xml = await res.text();
+    for (const m of xml.matchAll(/<Key>(.*?)<\/Key>/g)) names.add(m[1]);
+    const next = xml.match(/<NextMarker>(.*?)<\/NextMarker>/);
+    if (!next) return names;
+    marker = next[1];
+  }
+}
+
+// ─── Google ──────────────────────────────────────────────────────────────────
+
+class FatalError extends Error {}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/** Retries busy or dropped connections. Refusals (bad key, no permission) stop the run. */
+async function request(what, url, options, okStatuses = []) {
+  for (let attempt = 1; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { ...options, signal: AbortSignal.timeout(30_000) });
+    } catch (err) {
+      if (attempt === 5) throw new Error(`${what}: ${err.message}`);
+      await wait(attempt * 2000);
+      continue;
+    }
+    if (res.ok || okStatuses.includes(res.status)) return res;
+    const body = (await res.text()).slice(0, 400);
+    if ((res.status === 429 || res.status >= 500) && attempt < 5) { await wait(attempt * 5000); continue; }
+    const Kind = res.status === 401 || res.status === 403 ? FatalError : Error;
+    const err = new Kind(`${what} (${res.status}): ${body}`);
+    err.permanent = res.status === 400 || res.status === 404; // trying again will not help
+    throw err;
+  }
+}
+
+async function synthesize(text, voice, apiKey) {
+  const res = await request('Google refused to make the voice', `${TTS}/v1/text:synthesize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey },
+    body: JSON.stringify({ input: { text }, voice, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 } }),
   });
+  const { audioContent } = await res.json();
+  if (!audioContent) throw new Error('Google sent back no sound');
+  return Buffer.from(audioContent, 'base64');
+}
+
+let token = null;
+/** The promise is shared, so several recordings starting together ask for one token. */
+function accessToken(account) {
+  if (!token || Date.now() > token.expires) {
+    token = { expires: Date.now() + 50 * 60_000, value: requestToken(account) };
+  }
+  return token.value;
+}
+async function requestToken(account) {
+  const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const now = Math.floor(Date.now() / 1000);
+  const aud = account.token_uri ?? 'https://oauth2.googleapis.com/token';
+  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({
+    iss: account.client_email, aud, iat: now, exp: now + 3600,
+    scope: 'https://www.googleapis.com/auth/devstorage.read_write',
+  })}`;
+  const signature = createSign('RSA-SHA256').update(unsigned).sign(account.private_key, 'base64url');
+  const res = await request('Google did not accept the service account file', aud, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${signature}`,
+    }),
+  });
+  return (await res.json()).access_token;
+}
+
+async function upload(audio, name, account) {
+  // ifGenerationMatch=0: only create, never replace (412 means it is already there).
+  await request('Could not save the voice',
+    `${STORAGE}/upload/storage/v1/b/${BUCKET}/o?uploadType=media&ifGenerationMatch=0&name=${encodeURIComponent(name)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${await accessToken(account)}`, 'Content-Type': 'audio/mpeg' },
+      body: audio,
+    }, [412]);
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 async function main() {
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-
-  // Load progress (for resumability)
-  let done = new Set();
-  if (fs.existsSync(PROGRESS_FILE)) {
-    done = new Set(JSON.parse(fs.readFileSync(PROGRESS_FILE, 'utf8')));
+  const langs = valueOf('--lang')?.toLowerCase().split(',').map(l => l.trim()) ?? Object.keys(VOICES);
+  for (const l of langs) if (!VOICES[l]) stop(`No voice is set up for "${l}". Choose from: ${Object.keys(VOICES).join(', ')}`);
+  if (langs.includes('en') && valueOf('--lang') && !has('--all')) {
+    stop('Leave en out of --lang: English is recorded last, to mark a word as finished. Run without --lang to include it.');
   }
+  const limit = numberOf('--limit', Infinity);
+  const maxChars = numberOf('--max-chars', 200_000);
 
-  console.log('Loading words...');
-  const words = await loadAllWords();
-  console.log(`Found ${words.length} words across all categories`);
+  console.log('Checking which voices are missing…');
+  const [words, recorded] = await Promise.all([loadWords(), listRecordings()]);
 
-  // Build task list: [wordId, lang, text]
-  const tasks = [];
+  let tasks = [];
+  const newWords = new Set();
+  let partial = 0;
   for (const word of words) {
-    // English
-    tasks.push([word.id, 'en', word.en]);
-    // All other languages
-    for (const lang of LANGS.filter(l => l !== 'en')) {
-      const text = word.translations[lang];
-      if (text) tasks.push([word.id, lang, text]);
+    // English is recorded for every word that has been done, so it marks a brand new one.
+    const isNew = !recorded.has(`en/${word.id}.mp3`);
+    // With --all or a half-finished run, words with some recordings are picked up too.
+    for (const lang of langs) {
+      const text = word.text(lang);
+      const name = `${lang}/${word.id}.mp3`;
+      if (!text || recorded.has(name)) continue;
+      if (!isNew && !has('--all')) { partial++; continue; }
+      if (isNew) newWords.add(word.id);
+      tasks.push({ lang, name, text });
     }
   }
+  // English goes last, so a word still counts as new until its other languages are done.
+  tasks.sort((a, b) => (a.lang === 'en') - (b.lang === 'en'));
+  tasks = tasks.slice(0, limit);
 
-  const total = tasks.length;
-  const remaining = tasks.filter(([id, lang]) => !done.has(`${lang}/${id}`));
-  console.log(`Total: ${total} | Already done: ${done.size} | Remaining: ${remaining.length}`);
+  const chars = tasks.reduce((n, t) => n + t.text.length, 0);
+  console.log(`\n${words.length} words in the app, ${recorded.size} voices already recorded.`);
+  console.log(`To record now: ${tasks.length} voices (${newWords.size} words with no voice yet), ${chars} characters.`);
+  if (partial) console.log(`Not included: ${partial} gaps in partly recorded languages (add --all for those).`);
 
-  let completed = 0;
-  let errors = 0;
-  const CONCURRENCY = 5;
+  if (!tasks.length) { console.log('\n✅ Nothing to do.'); return; }
+  if (!has('--go')) {
+    console.log('\nNothing has been recorded. To start, run it again with --go');
+    return;
+  }
+  if (chars > maxChars) stop(`That is over the safety limit of ${maxChars} characters. Use --lang or --limit, or raise --max-chars.`);
 
-  async function processTask([wordId, lang, text]) {
-    const key = `${lang}/${wordId}`;
-    if (done.has(key)) return;
+  const apiKey = env.GOOGLE_TTS_API_KEY;
+  if (!apiKey) stop('GOOGLE_TTS_API_KEY is missing from the .env file.');
+  const keyFile = env.GCS_KEY_FILE && path.resolve(ROOT, env.GCS_KEY_FILE);
+  if (!keyFile || !fs.existsSync(keyFile)) stop('GCS_KEY_FILE in the .env file is missing or points to a file that is not there.');
+  const account = JSON.parse(fs.readFileSync(keyFile, 'utf8'));
 
-    try {
-      const voice = VOICES[lang];
-      if (!voice) return;
-
-      const audio = await synthesize(text, voice);
-      await uploadToGCS(audio, `${lang}/${wordId}.mp3`);
-
-      done.add(key);
-      completed++;
-
-      if (completed % 50 === 0) {
-        fs.writeFileSync(PROGRESS_FILE, JSON.stringify([...done]));
-        const pct = Math.round((done.size / total) * 100);
-        console.log(`Progress: ${done.size}/${total} (${pct}%) — errors: ${errors}`);
+  let done = 0;
+  let fatal = null;
+  const failed = [];
+  const incomplete = new Set(); // words to find again on the next run
+  async function worker(queue) {
+    while (queue.length && !fatal) {
+      const task = queue.shift();
+      try {
+        const audio = await synthesize(task.text, VOICES[task.lang], apiKey);
+        await upload(audio, task.name, account);
+        const copy = path.join(CACHE_DIR, task.name);
+        fs.mkdirSync(path.dirname(copy), { recursive: true });
+        fs.writeFileSync(copy, audio);
+        if (++done % 50 === 0) console.log(`  ${done} of ${tasks.length}`);
+      } catch (err) {
+        if (err instanceof FatalError) { fatal ??= err; return; }
+        failed.push(task.name);
+        if (!err.permanent) incomplete.add(task.name.split('/')[1]);
+        console.error(`  ✗ ${task.name}: ${err.message}`);
       }
-    } catch (err) {
-      errors++;
-      console.error(`  ✗ ${lang}/${wordId}: ${err.message}`);
     }
   }
+  const run = list => { const queue = [...list]; return Promise.all(Array.from({ length: CONCURRENCY }, () => worker(queue))); };
 
-  // Process with concurrency limit
-  for (let i = 0; i < remaining.length; i += CONCURRENCY) {
-    const batch = remaining.slice(i, i + CONCURRENCY);
-    await Promise.all(batch.map(processTask));
-    // Small delay to avoid rate limits
-    await new Promise(r => setTimeout(r, 100));
+  console.log('');
+  await run(tasks.filter(t => t.lang !== 'en'));
+  // A word with a failed language keeps no English voice yet, so the next run finds it again.
+  if (!fatal) await run(tasks.filter(t => t.lang === 'en' && !incomplete.has(t.name.split('/')[1])));
+
+  if (fatal) stop(`Stopped after ${done} voices. ${fatal.message}`);
+  console.log(`\n✅ ${done} new voices recorded.`);
+  if (failed.length) {
+    console.log(`${failed.length} did not work. Run the same command again: temporary problems will clear, and any listed as (400) need looking at.`);
+    process.exitCode = 1;
   }
-
-  // Final save
-  fs.writeFileSync(PROGRESS_FILE, JSON.stringify([...done]));
-  console.log(`\n✅ Done! ${completed} new files generated. ${errors} errors.`);
-  console.log(`Audio URL pattern: https://storage.googleapis.com/${BUCKET}/{lang}/{wordId}.mp3`);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+main().catch(err => stop(err.message));

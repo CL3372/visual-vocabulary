@@ -126,6 +126,7 @@ export const HR: Record<string, Record<string, string>> = {
     "Wasp": "Osa",
     "Whale": "Kit",
     "Worm": "Crv",
+    "Sheep": "Ovca",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -306,6 +307,7 @@ export const HR: Record<string, Record<string, string>> = {
     "Nose": "Nos",
     "Thumb": "Palac",
     "Tongue": "Jezik",
+    "Shoulder": "Rame",
   },
   "Bolivian Cuisine": {
     "Fricasé": "Fricassé",
@@ -524,6 +526,8 @@ export const HR: Record<string, Record<string, string>> = {
     "Umbrella": "Kišobran",
     "Waistcoat": "Prsluk",
     "Watch": "Ručni sat",
+    "Shirt": "Košulja",
+    "Hat": "Šešir",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -565,6 +569,7 @@ export const HR: Record<string, Record<string, string>> = {
     "Transparent": "Prozirna",
     "Turquoise": "Tirkizna",
     "Violet": "Ljubičasta",
+    "Purple": "Ljubičasta",
   },
   "Concepts": {
     "Basted": "Premazan",
@@ -1479,6 +1484,9 @@ export const HR: Record<string, Record<string, string>> = {
     "Towel": "Ručnik",
     "Vase": "Vaza",
     "Wardrobe": "Ormar",
+    "Chair": "Stolica",
+    "Table": "Stol",
+    "Sofa": "Sofa",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2117,8 @@ export const HR: Record<string, Record<string, string>> = {
     "Vine Shoot": "Loza",
     "Violet": "Ljubičica",
     "Zinc": "Cink",
+    "Ocean": "Ocean",
+    "Juniper": "Borovica",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2889,6 +2899,7 @@ export const HR: Record<string, Record<string, string>> = {
     "Tram": "Tramvaj",
     "Tuk-Tuk": "Tuk-tuk",
     "Van": "Kombi",
+    "Train": "Vlak",
   },
   "Travel Essentials": {
     "Airport": "Zračna luka",

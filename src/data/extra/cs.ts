@@ -126,6 +126,8 @@ export const CS: Record<string, Record<string, string>> = {
     "Wasp": "Vosa",
     "Whale": "Velryba",
     "Worm": "Červ",
+    "Fish": "Ryba",
+    "Tiger": "Tygr",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -1367,6 +1369,8 @@ export const CS: Record<string, Record<string, string>> = {
     "Towel": "Ručník",
     "Vase": "Váza",
     "Wardrobe": "Šatní skříň",
+    "Chair": "Židle",
+    "Table": "Stůl",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",

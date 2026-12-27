@@ -126,6 +126,8 @@ export const EL: Record<string, Record<string, string>> = {
     "Wasp": "Σφήκα",
     "Whale": "Φάλαινα",
     "Worm": "Σκουλήκι",
+    "Fish": "Ψάρι",
+    "Sheep": "Πρόβατο",
   },
   "Argentine Cuisine": {
     "Alfajor": "Αλφαχόρ",
@@ -1479,6 +1481,8 @@ export const EL: Record<string, Record<string, string>> = {
     "Towel": "Πετσέτα",
     "Vase": "Βάζο",
     "Wardrobe": "Ντουλάπα",
+    "Chair": "Καρέκλα",
+    "Table": "Τραπέζι",
   },
   "Honduran Cuisine": {
     "Baleadas": "Μπαλεάδας",

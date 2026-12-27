@@ -436,6 +436,7 @@ export const HI: Record<string, Record<string, string>> = {
     "Transparent": "पारदर्शी",
     "Turquoise": "फ़िरोज़ी",
     "Violet": "बैंगनी",
+    "Green": "हरा",
   },
   "Concepts": {
     "Basted": "रस लगाकर भूना हुआ",
@@ -1261,6 +1262,8 @@ export const HI: Record<string, Record<string, string>> = {
     "Towel": "तौलिया",
     "Vase": "फूलदान",
     "Wardrobe": "अलमारी",
+    "Chair": "कुर्सी",
+    "Table": "मेज़",
   },
   "Honduran Cuisine": {
     "Baleadas": "बालेआदास",
@@ -1884,6 +1887,10 @@ export const HI: Record<string, Record<string, string>> = {
     "Vine Shoot": "अंगूर की टहनी",
     "Violet": "बैंगनी फूल",
     "Zinc": "जस्ता",
+    "Sun": "सूरज",
+    "Juniper": "जुनिपर",
+    "Forest": "जंगल",
+    "Desert": "रेगिस्तान",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "दाल भात",

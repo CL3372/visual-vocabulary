@@ -126,6 +126,9 @@ export const HE: Record<string, Record<string, string>> = {
     "Wasp": "צרעה",
     "Whale": "לווייתן",
     "Worm": "תולעת",
+    "Fish": "דג",
+    "Sheep": "כבשה",
+    "Tiger": "טיגריס",
   },
   "Argentine Cuisine": {
     "Alfajor": "אלפחור",
@@ -1479,6 +1482,8 @@ export const HE: Record<string, Record<string, string>> = {
     "Towel": "מגבת",
     "Vase": "אגרטל",
     "Wardrobe": "ארון בגדים",
+    "Chair": "כיסא",
+    "Table": "שולחן",
   },
   "Honduran Cuisine": {
     "Baleadas": "באלאדס",
@@ -2109,6 +2114,7 @@ export const HE: Record<string, Record<string, string>> = {
     "Vine Shoot": "ענף גפן",
     "Violet": "סיגלית",
     "Zinc": "אבץ",
+    "Moon": "ירח",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "דאל בהאט",

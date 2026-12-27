@@ -524,6 +524,7 @@ export const HU: Record<string, Record<string, string>> = {
     "Umbrella": "Esernyő",
     "Waistcoat": "Mellény",
     "Watch": "Karóra",
+    "Glasses": "Szemüveg",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -565,6 +566,7 @@ export const HU: Record<string, Record<string, string>> = {
     "Transparent": "Átlátszó",
     "Turquoise": "Türkiz",
     "Violet": "Ibolyakék",
+    "Orange": "Narancssárga",
   },
   "Concepts": {
     "Basted": "Megkent",
@@ -1479,6 +1481,8 @@ export const HU: Record<string, Record<string, string>> = {
     "Towel": "Törölköző",
     "Vase": "Váza",
     "Wardrobe": "Szekrény",
+    "Chair": "Szék",
+    "Table": "Asztal",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2109,6 +2113,7 @@ export const HU: Record<string, Record<string, string>> = {
     "Vine Shoot": "Szőlővessző",
     "Violet": "Ibolya",
     "Zinc": "Cink",
+    "Juniper": "Boróka",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
@@ -2889,6 +2894,7 @@ export const HU: Record<string, Record<string, string>> = {
     "Tram": "Villamos",
     "Tuk-Tuk": "Tuk-tuk",
     "Van": "Kisbusz",
+    "Boat": "Csónak",
   },
   "Travel Essentials": {
     "Airport": "Repülőtér",

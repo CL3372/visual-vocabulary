@@ -126,6 +126,8 @@ export const LT: Record<string, Record<string, string>> = {
     "Wasp": "Vapsva",
     "Whale": "Banginis",
     "Worm": "Kirminas",
+    "Sheep": "Avis",
+    "Zebra": "Zebras",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -1479,6 +1481,9 @@ export const LT: Record<string, Record<string, string>> = {
     "Towel": "Rankšluostis",
     "Vase": "Vaza",
     "Wardrobe": "Spinta",
+    "Chair": "Kėdė",
+    "Table": "Stalas",
+    "Sofa": "Sofa",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",

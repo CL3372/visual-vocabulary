@@ -126,6 +126,10 @@ export const SW: Record<string, Record<string, string>> = {
     "Wasp": "Nyigu",
     "Whale": "Nyangumi",
     "Worm": "Mnyoo",
+    "Butterfly": "Kipepeo",
+    "Sheep": "Kondoo",
+    "Zebra": "Punda milia",
+    "Tiger": "Simbamarara",
   },
   "Argentine Cuisine": {
     "Alfajor": "Alfajor",
@@ -524,6 +528,8 @@ export const SW: Record<string, Record<string, string>> = {
     "Umbrella": "Mwavuli",
     "Waistcoat": "Kizibao",
     "Watch": "Saa",
+    "Dress": "Gauni",
+    "Jacket": "Jaketi",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -565,6 +571,8 @@ export const SW: Record<string, Record<string, string>> = {
     "Transparent": "Uwazi",
     "Turquoise": "Feruzi",
     "Violet": "Zambarau",
+    "White": "Nyeupe",
+    "Orange": "Rangi ya machungwa",
   },
   "Concepts": {
     "Basted": "Iliyopakwa mafuta",
@@ -1479,6 +1487,7 @@ export const SW: Record<string, Record<string, string>> = {
     "Towel": "Taulo",
     "Vase": "Chombo cha maua",
     "Wardrobe": "Kabati la nguo",
+    "Chair": "Kiti",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -2889,6 +2898,8 @@ export const SW: Record<string, Record<string, string>> = {
     "Tram": "Tramu",
     "Tuk-Tuk": "Tuk-tuk",
     "Van": "Vani",
+    "Train": "Treni",
+    "Boat": "Mashua",
   },
   "Travel Essentials": {
     "Airport": "Uwanja wa ndege",

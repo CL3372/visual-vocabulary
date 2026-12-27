@@ -395,6 +395,7 @@ export const TR: Record<string, Record<string, string>> = {
     "Umbrella": "Şemsiye",
     "Waistcoat": "Yelek",
     "Watch": "Saat",
+    "Glasses": "Gözlük",
   },
   "Colombian Cuisine": {
     "Aguardiente": "Aguardiente",
@@ -436,6 +437,7 @@ export const TR: Record<string, Record<string, string>> = {
     "Transparent": "Şeffaf",
     "Turquoise": "Turkuaz",
     "Violet": "Mor",
+    "Orange": "Turuncu",
   },
   "Concepts": {
     "Basted": "Yağ sürülmüş",
@@ -1261,6 +1263,8 @@ export const TR: Record<string, Record<string, string>> = {
     "Towel": "Havlu",
     "Vase": "Vazo",
     "Wardrobe": "Gardırop",
+    "Chair": "Sandalye",
+    "Table": "Masa",
   },
   "Honduran Cuisine": {
     "Baleadas": "Baleadas",
@@ -1884,6 +1888,7 @@ export const TR: Record<string, Record<string, string>> = {
     "Vine Shoot": "Asma filizi",
     "Violet": "Menekşe",
     "Zinc": "Çinko",
+    "Sun": "Güneş",
   },
   "Nepalese Cuisine": {
     "Dal Bhat": "Dal bhat",
