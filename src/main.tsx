@@ -2,6 +2,7 @@ import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { initNativeAuth } from './lib/nativeAuth.ts'
 import { PrivacyPolicy } from './pages/PrivacyPolicy.tsx'
 import { TermsOfService } from './pages/TermsOfService.tsx'
 // Credits pulls in the photo list (about 1 MB), so it loads only on its own page.
@@ -12,6 +13,8 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
+
+initNativeAuth();
 
 const path = window.location.pathname;
 let root;

@@ -30,6 +30,10 @@ import { Capacitor } from '@capacitor/core';
 type PurchasesModule = typeof import('@revenuecat/purchases-capacitor');
 let PurchasesRef: PurchasesModule['Purchases'] | null = null;
 
+// Configured once for the whole app. Anything that needs the plugin waits on
+// this, so signing in before RevenueCat has finished starting is not lost.
+let configurePromise: Promise<void> | null = null;
+
 type NativePlatform = 'ios' | 'android' | 'web';
 const PLATFORM = Capacitor.getPlatform() as NativePlatform;
 
@@ -47,6 +51,18 @@ const REVENUECAT_KEY = PLATFORM === 'ios' ? REVENUECAT_IOS_KEY : REVENUECAT_ANDR
 
 // Must match the entitlement identifier configured in the RevenueCat dashboard.
 const ENTITLEMENT_ID = 'pro';
+
+function configureOnce(): Promise<void> {
+  configurePromise ??= (async () => {
+    const mod = await import('@revenuecat/purchases-capacitor');
+    await mod.Purchases.configure({ apiKey: REVENUECAT_KEY! });
+    PurchasesRef = mod.Purchases;
+  })().catch((err) => {
+    configurePromise = null; // allow a later retry
+    throw err;
+  });
+  return configurePromise;
+}
 
 // Must match the package identifiers configured for the "default" offering
 // in the RevenueCat dashboard (Products > Offerings). These are shared
@@ -85,10 +101,8 @@ export function useIAP() {
     let cancelled = false;
 
     (async () => {
-      const mod = await import('@revenuecat/purchases-capacitor');
-      PurchasesRef = mod.Purchases;
-
-      await PurchasesRef.configure({ apiKey: REVENUECAT_KEY });
+      await configureOnce();
+      if (!PurchasesRef) return;
 
       const { customerInfo } = await PurchasesRef.getCustomerInfo();
       if (!cancelled) {
@@ -124,8 +138,10 @@ export function useIAP() {
    *  revenuecat-webhook Supabase function). Call this after Supabase
    *  sign-in on native iOS/Android. */
   const linkIdentity = useCallback(async (supabaseUserId: string) => {
-    if (!PurchasesRef) return;
+    if (!IS_NATIVE_MOBILE || !REVENUECAT_KEY) return;
     try {
+      await configureOnce();
+      if (!PurchasesRef) return;
       await PurchasesRef.logIn({ appUserID: supabaseUserId });
     } catch (err) {
       console.error('[IAP] logIn failed', err);

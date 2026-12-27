@@ -440,7 +440,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     || '';
 
   const { pushSrsCard } = useCloudSync(user, {
-    streak, bestStreak, lastPlayDate, targetLang, dailyGoal, seenWords, favorites, xp, displayName,
+    streak, bestStreak, lastPlayDate, targetLang, dailyGoal, seenWords, favorites, xp, displayName, srsData,
   }, {
     setStreak: (v) => { setStreak(v); save('vv-streak', v); },
     setBestStreak: (v) => { setBestStreak(v); save('vv-best-streak', v); },

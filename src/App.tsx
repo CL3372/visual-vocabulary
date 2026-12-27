@@ -1,10 +1,12 @@
 import { Capacitor } from '@capacitor/core';
 import { useState, useCallback, lazy, Suspense } from 'react';
-import { BookOpen, CreditCard, HelpCircle, BarChart2, Map, Moon, Sun, Baby, Globe, Cloud, LogOut, ArrowLeft, Flame } from 'lucide-react';
+import { BookOpen, CreditCard, HelpCircle, BarChart2, Map, Moon, Sun, Baby, Globe, Cloud, UserRound, ArrowLeft, Flame } from 'lucide-react';
 import { DailyChallenge } from './pages/DailyChallenge';
 import { Badges } from './pages/Badges';
 import { StreakModal } from './components/StreakModal';
 import { AuthModal } from './components/AuthModal';
+import { AccountModal } from './components/AccountModal';
+import { authLink } from './lib/supabase';
 import { BadgeToast } from './components/BadgeToast';
 import { OfflineBanner } from './components/OfflineBanner';
 import { AppProvider, useApp } from './context/AppContext';
@@ -35,7 +37,7 @@ const TABS: { id: AppMode; label: string; icon: typeof BookOpen; emoji: string; 
 ];
 
 function Inner() {
-  const { darkMode, toggleDarkMode, kidsMode, toggleKidsMode, targetLang, setTargetLang, langReady, streak, srsDueCount, studiedToday, bestStreak, user, signOut, newBadge, clearNewBadge, earnedBadges } = useApp();
+  const { darkMode, toggleDarkMode, kidsMode, toggleKidsMode, targetLang, setTargetLang, langReady, streak, srsDueCount, studiedToday, bestStreak, user, newBadge, clearNewBadge, earnedBadges } = useApp();
   const handleBadgeDone = useCallback(() => clearNewBadge(), [clearNewBadge]);
   // The word library downloads in the background; the first screen does not wait for it.
   const wordData = useWordData();
@@ -43,6 +45,9 @@ function Inner() {
   const [showLang, setShowLang] = useState(false);
   const [showStreak, setShowStreak] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
+  const [showAccount, setShowAccount] = useState(false);
+  // Opened from a password-reset email, or from an email link that has expired.
+  const [emailLink, setEmailLink] = useState(authLink);
   const [showDailyChallenge, setShowDailyChallenge] = useState(false);
 
   const todayKey = new Date().toISOString().slice(0, 10);
@@ -57,6 +62,18 @@ function Inner() {
     }
     return param ?? '';
   });
+
+  if (emailLink) {
+    return (
+      <div className="min-h-screen" style={{ background: 'var(--bg)' }}>
+        <AuthModal
+          initialMode={emailLink.type === 'recovery' ? 'newpassword' : 'signin'}
+          initialError={emailLink.error}
+          onClose={() => setEmailLink(null)}
+        />
+      </div>
+    );
+  }
 
   // Wait (a moment) for the saved language's translation file before showing any words.
   if (!langReady) return <div className="min-h-screen" style={{ background: 'var(--bg)' }} />;
@@ -135,12 +152,12 @@ function Inner() {
 
           {/* Cloud sync / account */}
           {user ? (
-            <button onClick={signOut}
+            <button onClick={() => setShowAccount(true)}
               className="p-2 rounded-xl transition-colors"
               style={{ background: '#f0fdf4', color: '#16a34a' }}
-              aria-label="Signed in — tap to sign out"
+              aria-label="Your account"
               title={`Signed in as ${user.email}`}>
-              <LogOut className="w-4 h-4" />
+              <UserRound className="w-4 h-4" />
             </button>
           ) : (
             <button onClick={() => setShowAuth(true)}
@@ -280,6 +297,7 @@ function Inner() {
 
       {/* Auth modal */}
       {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
+      {showAccount && user && <AccountModal onClose={() => setShowAccount(false)} />}
 
       {/* Offline banner */}
       <OfflineBanner />
