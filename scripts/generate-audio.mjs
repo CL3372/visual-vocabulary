@@ -13,7 +13,8 @@
  * Existing recordings are never replaced. It is safe to stop and run it again.
  * A copy of each new recording is kept in .audio-cache/.
  *
- * Needs, in .env: GOOGLE_TTS_API_KEY and GCS_KEY_FILE (path to the service account file).
+ * Needs GCS_KEY_FILE in .env: the path to the Google service account file.
+ * GOOGLE_TTS_API_KEY is optional; without it the same service account makes the voices.
  */
 
 import fs from 'fs';
@@ -192,10 +193,11 @@ async function request(what, url, options, okStatuses = []) {
   }
 }
 
-async function synthesize(text, voice, apiKey) {
+async function synthesize(text, voice, apiKey, account) {
+  const auth = apiKey ? { 'X-Goog-Api-Key': apiKey } : { Authorization: `Bearer ${await accessToken(account)}` };
   const res = await request('Google refused to make the voice', `${TTS}/v1/text:synthesize`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey },
+    headers: { 'Content-Type': 'application/json', ...auth },
     body: JSON.stringify({ input: { text }, voice, audioConfig: { audioEncoding: 'MP3', speakingRate: 0.9 } }),
   });
   const { audioContent } = await res.json();
@@ -217,7 +219,7 @@ async function requestToken(account) {
   const aud = account.token_uri ?? 'https://oauth2.googleapis.com/token';
   const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({
     iss: account.client_email, aud, iat: now, exp: now + 3600,
-    scope: 'https://www.googleapis.com/auth/devstorage.read_write',
+    scope: 'https://www.googleapis.com/auth/cloud-platform',
   })}`;
   const signature = createSign('RSA-SHA256').update(unsigned).sign(account.private_key, 'base64url');
   const res = await request('Google did not accept the service account file', aud, {
@@ -287,7 +289,6 @@ async function main() {
   if (chars > maxChars) stop(`That is over the safety limit of ${maxChars} characters. Use --lang or --limit, or raise --max-chars.`);
 
   const apiKey = env.GOOGLE_TTS_API_KEY;
-  if (!apiKey) stop('GOOGLE_TTS_API_KEY is missing from the .env file.');
   const keyFile = env.GCS_KEY_FILE && path.resolve(ROOT, env.GCS_KEY_FILE);
   if (!keyFile || !fs.existsSync(keyFile)) stop('GCS_KEY_FILE in the .env file is missing or points to a file that is not there.');
   const account = JSON.parse(fs.readFileSync(keyFile, 'utf8'));
@@ -300,7 +301,7 @@ async function main() {
     while (queue.length && !fatal) {
       const task = queue.shift();
       try {
-        const audio = await synthesize(task.text, VOICES[task.lang], apiKey);
+        const audio = await synthesize(task.text, VOICES[task.lang], apiKey, account);
         await upload(audio, task.name, account);
         const copy = path.join(CACHE_DIR, task.name);
         fs.mkdirSync(path.dirname(copy), { recursive: true });
