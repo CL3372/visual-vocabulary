@@ -31,6 +31,19 @@ const SITE_URL = 'https://lexpix.io';
 const SITE_NAME = 'LexPix';
 const FULL_BUILD = !!(process.env.VERCEL || process.env.SEO_FULL);
 
+// Website only: these pages are also packed inside the phone apps, where links
+// to the app stores make no sense (and Apple does not allow links to Google Play).
+const APP_STORE_ID = '6803274567';
+const APP_BANNER = FULL_BUILD ? `<meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}" />` : '';
+const STORE_LINKS = FULL_BUILD ? `
+<section class="stores">
+  <h2>Get the free LexPix app</h2>
+  <p>Learn these words on your phone, with photos and spoken audio.</p>
+  <a href="https://apps.apple.com/app/id${APP_STORE_ID}">App Store (iPhone and iPad)</a>
+  <a href="https://play.google.com/store/apps/details?id=com.visualvocabulary.app">Google Play (Android)</a>
+</section>
+` : '';
+
 // ─── Topic metadata (names must match the category names used in the app) ────
 
 const CATEGORY_DATA = [
@@ -439,6 +452,10 @@ function css(color) {
     .topic-card:hover { border-color: ${color.accent}; background: ${color.bg}; }
     .topic-card strong { display: block; font-size: 0.98rem; color: #0f172a; }
     .topic-card span { display: block; font-size: 0.8rem; color: #64748b; margin-top: 0.2rem; line-height: 1.4; }
+    .stores { max-width: 860px; margin: 0 auto 2.5rem; padding: 0 1.2rem; text-align: center; }
+    .stores h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .stores p { font-size: 0.9rem; color: #64748b; margin-bottom: 1rem; }
+    .stores a { display: inline-block; margin: 0.25rem; padding: 0.8rem 1.4rem; border-radius: 12px; background: #0f172a; color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
     .cta-bottom { background: ${color.bg}; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; text-align: center; }
     .cta-bottom h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: ${color.dark}; }
     .cta-bottom p { font-size: 0.9rem; color: #64748b; margin-bottom: 1.2rem; }
@@ -457,6 +474,7 @@ function layout({ title, desc, url, color, ld, body }) {
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>${htmlEncode(title)}</title>
+  ${APP_BANNER}
   <meta name="description" content="${htmlEncode(desc)}" />
   <link rel="canonical" href="${url}" />
 
@@ -487,6 +505,7 @@ function layout({ title, desc, url, color, ld, body }) {
   <a class="nav-home" href="${SITE_URL}">← Back to app</a>
 </nav>
 ${body}
+${STORE_LINKS}
 <footer>
   <p>© ${new Date().getFullYear()} <a href="${SITE_URL}">${SITE_NAME}</a> · Free visual vocabulary learning · 3,000+ words · 42 languages</p>
   <p style="margin-top:0.5rem"><a href="${LEARN_INDEX_URL}">All topics</a> · <a href="${SITE_URL}/learn/visual-vocabulary">Visual vocabulary</a> · <a href="${SITE_URL}/learn/learn-words-with-pictures">Learn words with pictures</a></p>
@@ -739,7 +758,7 @@ ${LANGUAGES.map(l => `    <div class="lang-chip"><span>${l.flag}</span> ${l.name
 
   <div class="cta-bottom">
     <h2>Ready to Learn ${htmlEncode(topic.name)}?</h2>
-    <p>Join thousands of learners exploring vocabulary through beautiful photography.</p>
+    <p>See each word with a real photo, hear it spoken, then test yourself.</p>
     <a href="${appUrlFor(topic)}" class="cta-btn">Open ${htmlEncode(topic.name)} Flashcards</a>
   </div>
 
