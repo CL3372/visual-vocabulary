@@ -117,7 +117,9 @@ export function AuthModal({ onClose, initialMode = 'signin', initialError = '' }
                   <>If <strong>{email}</strong> has a LexPix account, a link to choose a new password is on its way.</>
                 )}
               </p>
-              <p className="text-xs mt-2" style={{ color: 'var(--text3)' }}>Can't see it? Check your spam folder.</p>
+              <p className="text-sm mt-3" style={{ color: 'var(--text2)' }}>
+                Can't find it? Look in your <strong>junk or spam</strong> folder. It comes from LexPix and can take a few minutes.
+              </p>
               <button onClick={onClose}
                 className="mt-4 w-full py-3 rounded-2xl font-bold text-sm"
                 style={{ background: 'var(--accent)', color: '#fff' }}>
