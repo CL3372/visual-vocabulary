@@ -135,8 +135,7 @@ export function useCloudSync(user: User | null, payload: SyncPayload, setters: S
       [...p.favorites].sort().join(','), p.seenWords.size, p.xp, p.displayName].join('|');
     if (fingerprint === lastPushed.current) return;
 
-    const { error } = await supabase.from('user_sync').upsert({
-      id: userId,
+    const row = {
       streak: p.streak,
       best_streak: p.bestStreak,
       last_play_date: p.lastPlayDate,
@@ -147,7 +146,14 @@ export function useCloudSync(user: User | null, payload: SyncPayload, setters: S
       xp: p.xp,
       display_name: p.displayName || null,
       updated_at: new Date().toISOString(),
-    });
+    };
+    // Update first, then insert if there is no row yet. An upsert also writes the id column,
+    // which signed-in users may not change, so the database refused every save.
+    const updated = await supabase.from('user_sync').update(row).eq('id', userId).select('id');
+    let error = updated.error;
+    if (!error && !updated.data?.length) {
+      ({ error } = await supabase.from('user_sync').insert({ id: userId, ...row }));
+    }
     if (error) { console.error('[sync] saving progress failed', error.message); return; }
     lastPushed.current = fingerprint;
   }, [userId, readyFor]);

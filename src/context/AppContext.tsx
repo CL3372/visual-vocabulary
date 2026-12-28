@@ -433,11 +433,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const dailyGoal = parseInt(localStorage.getItem('vv-daily-goal') ?? '10', 10);
 
-  const displayName = (user?.user_metadata?.full_name
-    ?? user?.user_metadata?.name
-    ?? (user?.email ? user.email.split('@')[0] : ''))
-    || localStorage.getItem('vv-display-name')
-    || '';
+  // Shown to other learners on the leaderboard: a first name only, never any part of the email.
+  const displayName = ((localStorage.getItem('vv-display-name') ?? '').trim()
+    || (user?.user_metadata?.full_name as string | undefined)?.trim().split(/\s+/)[0]
+    || '').slice(0, 40);
 
   const { pushSrsCard } = useCloudSync(user, {
     streak, bestStreak, lastPlayDate, targetLang, dailyGoal, seenWords, favorites, xp, displayName, srsData,
