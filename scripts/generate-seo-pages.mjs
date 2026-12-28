@@ -19,6 +19,7 @@ import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 import { loadWords, loadOverlays, translationOf } from './seo-data.mjs';
 import { loadPhotos, pickGallery } from './seo-photos.mjs';
+import { topicWord } from './topic-words.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -268,9 +269,9 @@ function appUrlFor(cat) {
   return `${SITE_URL}/?cat=${encodeURIComponent(target)}`;
 }
 
-/** "Animals" -> "Animals in Spanish"; cuisines read better as "Italian Cuisine Words in Spanish". */
+/** "Animals" -> "Animals in Spanish"; cuisines use the word people search for, "Italian Food in Spanish". */
 function topicInLanguage(cat, lang) {
-  return cat.group === 'Cuisine' ? `${cat.name} Words in ${lang.label}` : `${cat.name} in ${lang.label}`;
+  return cat.group === 'Cuisine' ? `${cat.name.replace(/ Cuisine$/, ' Food')} in ${lang.label}` : `${cat.name} in ${lang.label}`;
 }
 
 /** Trim a long example sentence at a word boundary. */
@@ -415,6 +416,7 @@ function css(color) {
     .hero p { font-size: 1.05rem; color: #475569; max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.6; }
     .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
     .badge { background: #fff; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 0.3rem 0.85rem; font-size: 0.8rem; font-weight: 600; color: #334155; }
+    .hero .answer { font-size: 1.35rem; color: ${color.dark}; line-height: 1.5; }
     .cta-btn { display: inline-block; background: ${color.accent}; color: #fff; font-size: 1.05rem; font-weight: 700; padding: 0.9rem 2.2rem; border-radius: 14px; cursor: pointer; transition: opacity 0.15s; border: none; }
     .cta-btn:hover { opacity: 0.9; }
     .cta-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 0.6rem; }
@@ -774,12 +776,33 @@ function generateLangTopicPage(topic, lang, rows) {
   const url = langTopicUrl(lang, topic);
   const color = groupColor(topic.group);
   const h1 = topicInLanguage(topic, lang);
-  const title = fit([
+  // The word people searched for comes first ("Wine in Japanese: ワイン"), then the list.
+  const tw = topicWord(topic.name, lang.key);
+  const answer = !tw ? '' : tw.second
+    ? `"${topic.name}" in ${lang.label} is "${tw.text}" (${tw.second.firstMeaning}) or "${tw.second.text}" (${tw.second.secondMeaning}).`
+    : `"${topic.name}" in ${lang.label} is "${tw.text}".`;
+  const mark = w => `<strong lang="${lang.htmlLang}">${htmlEncode(w.word)}</strong>${w.roman ? ` (${htmlEncode(w.roman)})` : ''}`;
+  const answerHtml = !tw ? '' : `<p class="answer">${htmlEncode(topic.name)} in ${lang.label}: ${mark(tw)}${tw.second
+    ? ` for ${tw.second.firstMeaning}, ${mark(tw.second)} for ${tw.second.secondMeaning}` : ''}</p>`;
+  const more = n - rows.filter(x => x.en === topic.name).length; // the topic word may be in the list itself
+  const title = fit(tw ? [
+    `${h1}: ${tw.text} + ${more} words | ${SITE_NAME}`,
+    `${h1}: ${tw.word} + ${more} words | ${SITE_NAME}`,
+    `${h1}: ${tw.word} | ${SITE_NAME}`,
+    `${h1}: ${n} words with translations | ${SITE_NAME}`,
+    `${h1}: ${n} words | ${SITE_NAME}`,
+    `${h1} | ${SITE_NAME}`,
+  ] : [
     `${h1}: ${n} words with translations | ${SITE_NAME}`,
     `${h1}: ${n} words | ${SITE_NAME}`,
     `${h1} | ${SITE_NAME}`,
   ], 68);
-  const desc = fit([3, 2, 1, 0].map(k =>
+  const samples = k => sampleRows(topic, rows.filter(x => x.en !== topic.name), k).map(x => `${x.en} = ${x.tr}`).join(', ');
+  const desc = tw ? fit([
+    ...[3, 2, 1].map(k => `${answer} Plus ${more} words with photos and meanings, such as ${samples(k)}.`),
+    `${answer} Plus ${more} words with photos and meanings.`,
+    `${answer} Plus ${more} words.`,
+  ], 158) : fit([3, 2, 1, 0].map(k =>
     `${n} words from the ${topic.name} topic in ${lang.label}, with English meanings${k ? `, such as ${sampleRows(topic, rows, k).map(r => `${r.en} = ${r.tr}`).join(', ')}` : ''}. Practise with photos on ${SITE_NAME}.`), 158);
 
   const showMeaning = rows.filter(r => r.sentence).length >= rows.length / 2;
@@ -787,8 +810,9 @@ function generateLangTopicPage(topic, lang, rows) {
     `<tr><td class="en">${htmlEncode(r.en)}</td><td class="tr" lang="${lang.htmlLang}">${htmlEncode(r.tr)}</td>${showMeaning ? `<td class="meaning">${htmlEncode(shorten(r.sentence))}</td>` : ''}</tr>`
   ).join('\n      ');
 
-  const [ex1, ex2] = sampleRows(topic, rows, 2);
+  const [ex1, ex2] = sampleRows(topic, tw ? rows.filter(x => x.en !== topic.name) : rows, 2);
   const faqs = [
+    ...(tw ? [{ q: `How do you say "${topic.name.toLowerCase()}" in ${lang.label}?`, a: answer }] : []),
     { q: `How do you say "${ex1.en}" in ${lang.label}?`, a: `"${ex1.en}" in ${lang.label} is "${ex1.tr}".` },
     { q: `How do you say "${ex2.en}" in ${lang.label}?`, a: `"${ex2.en}" in ${lang.label} is "${ex2.tr}".` },
     { q: `How many words are in the ${topic.name} topic in ${lang.label}?`, a: `${SITE_NAME} has ${n} words in the ${topic.name} topic with ${lang.label} translations. Open the app to study them with photos, flashcards and quizzes.` },
@@ -830,6 +854,7 @@ ${crumbsHtml(trail)}
 <section class="hero">
   <div class="emoji">${topic.emoji}</div>
   <h1>${htmlEncode(h1)}</h1>
+  ${answerHtml}
   <p>${n} words from the ${htmlEncode(topic.name)} topic in ${lang.label}, each with its English word and meaning. Study them with real photos in the ${SITE_NAME} app.</p>
   <div class="badges">
     <span class="badge">${lang.flag} ${lang.label}</span>
