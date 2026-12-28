@@ -109,7 +109,7 @@ export function Browse({ initialCategory }: { initialCategory?: string }) {
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [, startTransition] = useTransition();
   const [search, setSearch] = useState('');
-  const [activeGroup, setActiveGroup] = useState<CategoryGroup>(initialCategory ? 'Cuisines' : 'All');
+  const [activeGroup, setActiveGroup] = useState<CategoryGroup>(() => initialCategory ? getCategoryGroup(initialCategory) : 'All');
   const [activeCategory, setActiveCategory] = useState(initialCategory ?? 'All');
   const [showFavs, setShowFavs] = useState(false);
   const [selected, setSelected] = useState<Word | null>(null);

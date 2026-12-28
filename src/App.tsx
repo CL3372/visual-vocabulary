@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { useState, useCallback, lazy, Suspense } from 'react';
 import { BookOpen, CreditCard, HelpCircle, BarChart2, Map, Moon, Sun, Baby, Globe, Cloud, LogOut, ArrowLeft, Flame } from 'lucide-react';
 import { DailyChallenge } from './pages/DailyChallenge';
@@ -65,7 +66,7 @@ function Inner() {
       <Onboarding
         onComplete={(lang, category) => {
           setTargetLang(lang);
-          setStartCategory(category);
+          if (category) setStartCategory(category); // otherwise keep the topic the visitor arrived with
           localStorage.setItem('vv-onboarded', 'true');
           setOnboarded(true);
         }}
@@ -285,6 +286,25 @@ function Inner() {
 
       {/* Badge toast */}
       <BadgeToast badge={newBadge} onDone={handleBadgeDone} />
+
+      {/* App store links: website only (Apple does not allow links to Google Play inside the app) */}
+      {!Capacitor.isNativePlatform() && (
+        <div className="text-center px-4 pt-5 pb-3" style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)' }}>
+          <p className="text-sm font-bold mb-3" style={{ color: 'var(--text)' }}>Get the free LexPix app</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {[
+              ['App Store (iPhone and iPad)', 'https://apps.apple.com/app/id6803274567'],
+              ['Google Play (Android)', 'https://play.google.com/store/apps/details?id=com.visualvocabulary.app'],
+            ].map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+                className="text-sm font-semibold rounded-xl px-4 py-3"
+                style={{ background: '#4f46e5', color: '#fff', textDecoration: 'none' }}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Product Hunt badge */}
       <div className="flex justify-center py-3" style={{ background: 'var(--surface)', borderTop: '1px solid var(--border)' }}>
