@@ -82,7 +82,8 @@ export function useCloudSync(user: User | null, payload: SyncPayload, setters: S
   const pullFromCloud = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!userId) return false;
     const { data: row, error } = await supabase
-      .from('user_sync').select('*').eq('id', userId).maybeSingle();
+      .from('user_sync')
+      .select('streak, best_streak, last_play_date, target_lang, seen_words, favorites, xp, is_pro').eq('id', userId).maybeSingle();
     if (error) return false;
     const cloudCards = await fetchCards(userId);
     if (!cloudCards || !isCurrent()) return false;
@@ -107,7 +108,7 @@ export function useCloudSync(user: User | null, payload: SyncPayload, setters: S
     setters.setFavorites(new Set([...(row?.favorites ?? []), ...(keepLocal ? local.favorites : [])]));
     // After the first sync, the language chosen on this device wins.
     if (row?.target_lang && owner !== userId) setters.setTargetLang(row.target_lang);
-    if (row?.is_pro) setters.activatePro(row.pro_token ?? 'cloud');
+    if (row?.is_pro) setters.activatePro('cloud');
 
     const merged = { ...cloudCards };
     const toSave: ReturnType<typeof toRow>[] = [];

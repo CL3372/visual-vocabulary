@@ -6,6 +6,10 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
 
 export const IS_NATIVE = Capacitor.isNativePlatform();
 
+// Apple (Guideline 4.8) wants a private login such as Sign in with Apple next to any Google
+// login, so the iPhone app offers email only until that is added.
+export const SHOW_GOOGLE_SIGN_IN = Capacitor.getPlatform() !== 'ios';
+
 /** Where Google sign-in returns to in the apps (see Info.plist / AndroidManifest). */
 export const NATIVE_AUTH_REDIRECT = 'io.lexpix.app://auth';
 /** Links in emails always open the website, whichever version sent them. */

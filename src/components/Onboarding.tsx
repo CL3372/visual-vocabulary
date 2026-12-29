@@ -640,7 +640,7 @@ export function Onboarding({ onComplete }: Props) {
             { icon: '🃏', text: 'Flashcards — drill words with photos' },
             { icon: '🧠', text: 'Quiz — test yourself in multiple ways' },
             { icon: '🔥', text: 'Daily Challenge — 10 words every day' },
-            { icon: '🎙️', text: 'Natural-sounding audio for every word' },
+            { icon: '🎙️', text: 'Hear every word spoken aloud' },
           ].map(({ icon, text }) => (
             <div key={text} className="flex items-center gap-3 py-2">
               <span className="text-xl">{icon}</span>

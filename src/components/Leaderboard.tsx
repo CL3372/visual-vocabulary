@@ -48,7 +48,7 @@ export function Leaderboard() {
       <div className="rounded-2xl p-5 text-center" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
         <Trophy className="w-8 h-8 mx-auto mb-2" style={{ color: 'var(--text3)' }} />
         <p className="font-semibold text-sm" style={{ color: 'var(--text)' }}>Sign in to see the leaderboard</p>
-        <p className="text-xs mt-1" style={{ color: 'var(--text2)' }}>Compete with other food vocabulary learners</p>
+        <p className="text-xs mt-1" style={{ color: 'var(--text2)' }}>See how you compare with other learners</p>
       </div>
     );
   }
@@ -68,7 +68,7 @@ export function Leaderboard() {
         <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
           {rows.map((row, i) => {
             const isMe = row.id === user.id;
-            const name = row.display_name ?? 'Anonymous Chef';
+            const name = row.display_name ?? 'A LexPix learner';
             return (
               <div key={row.id}
                 className="flex items-center gap-3 px-4 py-3"

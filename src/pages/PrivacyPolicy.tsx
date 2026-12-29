@@ -6,7 +6,7 @@ export function PrivacyPolicy() {
       </a>
 
       <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
-      <p className="text-sm mb-8" style={{ color: 'var(--text3)' }}>Last updated: 7 July 2025</p>
+      <p className="text-sm mb-8" style={{ color: 'var(--text3)' }}>Last updated: 29 December 2026</p>
 
       <p className="mb-6">
         LexPix ("we", "us", "our") is operated by Carla Louro. This Privacy Policy explains
@@ -28,12 +28,17 @@ export function PrivacyPolicy() {
       </p>
       <h3 className="font-semibold mb-1">c) Payment Information</h3>
       <p className="mb-3">
-        Subscription payments are processed by Stripe. We never see or store your payment card details.
+        Subscriptions are paid through Stripe on the website, Apple in the iPhone and iPad app, and Google in
+        the Android app. We never see or store your payment card details.
         Stripe may collect billing name, email, and payment method. Please refer to
         {' '}<a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: 'var(--accent)' }}>Stripe's Privacy Policy</a>{' '}
         for details.
       </p>
-      <h3 className="font-semibold mb-1">d) Device & Technical Data</h3>
+      <h3 className="font-semibold mb-1">d) Leaderboard</h3>
+      <p className="mb-3">
+        Other signed-in learners can see your first name (if you gave one), points and streak, never your email.
+      </p>
+      <h3 className="font-semibold mb-1">e) Device & Technical Data</h3>
       <p className="mb-3">
         We may collect basic technical data such as device type, operating system, and app version for
         the purpose of diagnosing crashes and improving performance. This data is not sold or shared.
@@ -43,7 +48,7 @@ export function PrivacyPolicy() {
       <ul className="list-disc pl-5 space-y-2 mb-4">
         <li>To provide and improve the learning features of the App</li>
         <li>To sync your progress across devices</li>
-        <li>To manage your subscription and process payments via Stripe</li>
+        <li>To manage your subscription and process payments</li>
         <li>To send you important account-related emails (e.g., payment receipts, password resets)</li>
         <li>To respond to support queries</li>
       </ul>
@@ -51,8 +56,8 @@ export function PrivacyPolicy() {
 
       <h2 className="text-xl font-semibold mt-8 mb-3">3. Data Retention</h2>
       <p className="mb-4">
-        We retain your account data for as long as your account is active. You may request deletion of your
-        account and all associated data at any time by emailing us at{' '}
+        We retain your account data for as long as your account is active. You can delete your account and its
+        saved progress at any time from the account button in the App, or by emailing us at{' '}
         <a href="mailto:chocolatesdomjose@gmail.com" className="underline" style={{ color: 'var(--accent)' }}>
           chocolatesdomjose@gmail.com
         </a>. Upon request, we will delete your data within 30 days, except where retention is required by law.
@@ -62,8 +67,11 @@ export function PrivacyPolicy() {
       <p className="mb-2">The App uses the following third-party services:</p>
       <ul className="list-disc pl-5 space-y-1 mb-4">
         <li><strong>Supabase</strong> — authentication and database hosting</li>
-        <li><strong>Stripe</strong> — payment processing</li>
-        <li><strong>Unsplash</strong> — word imagery (images are fetched at runtime; Unsplash may log requests)</li>
+        <li><strong>Stripe, Apple and Google</strong> — payment processing</li>
+        <li><strong>RevenueCat</strong> — checks Pro subscriptions bought in the phone apps</li>
+        <li><strong>Resend</strong> — account emails</li>
+        <li><strong>Google</strong> — sign-in, if you choose it, and storage of the word recordings</li>
+        <li><strong>Wikimedia Commons, Wikipedia, Pexels and Unsplash</strong> — word photos, fetched by your device, so they receive your IP address</li>
         <li><strong>Vercel</strong> — web hosting</li>
       </ul>
       <p className="mb-4">Each of these services has its own privacy policy governing data they process.</p>

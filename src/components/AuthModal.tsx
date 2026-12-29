@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { X, Mail, Lock, LogIn, UserPlus, Cloud, KeyRound } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { SHOW_GOOGLE_SIGN_IN } from '../lib/supabase';
 
 type Mode = 'signin' | 'signup' | 'forgot' | 'newpassword';
 
@@ -130,7 +131,7 @@ export function AuthModal({ onClose, initialMode = 'signin', initialError = '' }
             <>
               <p className="text-sm mb-4" style={{ color: 'var(--text2)' }}>{INTRO[mode]}</p>
 
-              {(mode === 'signin' || mode === 'signup') && (
+              {SHOW_GOOGLE_SIGN_IN && (mode === 'signin' || mode === 'signup') && (
                 <>
                   <button onClick={handleGoogle}
                     className="w-full py-3 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 mb-3 transition-all active:scale-95"
