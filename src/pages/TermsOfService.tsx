@@ -37,11 +37,11 @@ export function TermsOfService() {
       <h3 className="font-semibold mb-1">Free tier</h3>
       <p className="mb-3">
         Free users have access to Portuguese and French languages, up to 2 quizzes per day, and up to
-        10 SRS flashcard reviews per day. Favourites and all other languages require a Pro subscription.
+        10 SRS flashcard reviews per day. Favourites are free. All other languages require a Pro subscription.
       </p>
       <h3 className="font-semibold mb-1">Pro subscription</h3>
       <p className="mb-4">
-        Pro unlocks all 42 languages, unlimited quizzes, unlimited SRS reviews, and favourites.
+        Pro unlocks all 42 languages, unlimited quizzes and unlimited SRS reviews.
         Subscription pricing:
       </p>
       <ul className="list-disc pl-5 space-y-1 mb-4">

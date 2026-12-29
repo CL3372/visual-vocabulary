@@ -13,6 +13,7 @@ const FREE_FEATURES = [
   '2 quizzes per day',
   'World map',
   '10 SRS cards per day',
+  'Save your favourite words',
 ];
 
 const PRO_FEATURES = [
